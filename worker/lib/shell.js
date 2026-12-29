@@ -12,18 +12,24 @@ export function logo(size = 36) {
 }
 
 function intro(c) {
-  const cells = [0, 1, 2, 3, 4, 5, 6]
-    .map((i) => `<path d="M150 8l13 7.5v15L150 38l-13-7.5v-15z" fill="none" stroke="#c9a227" stroke-width="1.4" style="animation:cellIn .5s ${0.08 * i}s ease both;transform-origin:150px 23px" transform="translate(${(i - 3) * 27} ${i % 2 === 0 ? 0 : -14})"/>`)
+  // A small honeycomb cluster. Each cell sits in its own <g transform> so the CSS
+  // animation only touches opacity: animating transform on the path itself would
+  // override the SVG transform attribute and stack every cell in one place.
+  const cells = [
+    [0, -16],
+    [-27, 0],
+    [27, 0],
+  ]
+    .map(([tx, ty], i) => `<g transform="translate(${tx} ${ty})"><path d="M150 8l13 7.5v15L150 38l-13-7.5v-15z" fill="none" stroke="#c9a227" stroke-width="1.5" style="animation:cellFade .5s ${0.09 * i}s ease both"/></g>`)
     .join("");
   return `<div id="intro" aria-hidden="true">
     <div class="honeycomb bg"></div><div class="veil"></div>
-    <div class="mark">
-      <svg viewBox="0 0 300 120">${cells}
-        <text x="150" y="88" text-anchor="middle" font-size="34" fill="#241a10" font-family="Amiri, serif" style="animation:fadeIn .7s .35s ease both">${esc(c.brand)}</text>
-        <text x="150" y="108" text-anchor="middle" font-size="10.5" fill="#b87210" letter-spacing="2" font-family="'IBM Plex Sans Arabic', sans-serif" style="animation:fadeIn .7s .55s ease both">${esc(c.tagline)}</text>
-      </svg>
-    </div>
     <div class="bee b1">${beeSvg()}</div><div class="bee b2">${beeSvg()}</div><div class="bee b3">${beeSvg()}</div>
+    <div class="mark">
+      <svg class="comb" viewBox="0 0 300 50" aria-hidden="true">${cells}</svg>
+      <p class="intro-brand">${esc(c.brand)}</p>
+      <p class="intro-tag">${esc(c.tagline)}</p>
+    </div>
   </div>`;
 }
 

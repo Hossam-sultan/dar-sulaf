@@ -51,7 +51,7 @@ header.site{position:sticky;top:0;z-index:50;border-bottom:1px solid rgba(226,16
 .hero .glow{position:absolute;inset:0;background:radial-gradient(ellipse at 75% 20%,rgba(255,253,247,.95),rgba(251,245,233,.35) 55%,rgba(241,227,198,.5))}
 .hero .inner{position:relative;display:grid;gap:2.2rem;align-items:center;padding:3.2rem 0 4rem}
 @media(min-width:960px){.hero .inner{grid-template-columns:1.05fr .95fr;padding:4.5rem 0 5.5rem}}
-.hero h1{font-size:clamp(2.6rem,6vw,4.3rem);letter-spacing:-.01em}
+.hero h1{font-size:clamp(2.6rem,6vw,4.3rem);letter-spacing:normal}
 .hero .lead{margin-top:1.2rem;max-width:30rem}
 .hero .cta{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.9rem}
 .hero .facts{display:flex;flex-wrap:wrap;gap:.6rem 1.5rem;margin-top:2.3rem;font-size:13px;color:rgba(74,53,36,.75)}
@@ -185,24 +185,30 @@ tr:hover td{background:rgba(241,227,198,.2)}
 #intro.done{display:none}
 #intro .bg{position:absolute;inset:0;opacity:.7}
 #intro .veil{position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,rgba(255,253,247,.95),rgba(251,245,233,.4))}
-#intro .mark{position:relative;text-align:center}
-#intro .mark svg{width:min(320px,70vw)}
+#intro .mark{position:relative;text-align:center;z-index:2;max-width:min(86vw,420px)}
+#intro .mark svg.comb{width:min(150px,38vw);margin:0 auto 1.2rem}
+#intro .intro-brand{font-family:var(--display);font-size:clamp(2rem,7vw,2.9rem);line-height:1.25;color:var(--cocoa);letter-spacing:normal;animation:introLine .9s .15s cubic-bezier(.22,1,.36,1) both}
+#intro .intro-tag{margin-top:.7rem;font-size:clamp(.78rem,3vw,.95rem);color:var(--amber);letter-spacing:normal;animation:introLine .9s .45s cubic-bezier(.22,1,.36,1) both}
 #intro .bee{position:absolute}
-#intro .bee.b1{left:6%;top:60%;width:52px;animation:beeArc 2.6s ease-in-out forwards}
-#intro .bee.b2{left:52%;top:22%;width:40px;animation:beeArc2 2.8s .15s ease-in-out forwards}
-#intro .bee.b3{left:24%;top:76%;width:32px;animation:beeArc3 3s .3s ease-in-out forwards}
+#intro .bee{z-index:1;opacity:0}
+#intro .bee.b1{left:2%;bottom:12%;width:46px;animation:beeArc 2.8s .2s ease-in-out forwards}
+#intro .bee.b2{right:3%;top:12%;width:38px;animation:beeArc2 3s .35s ease-in-out forwards}
+#intro .bee.b3{left:8%;top:16%;width:30px;animation:beeArc3 3.2s .5s ease-in-out forwards}
 #intro.out{animation:introLift .85s ease forwards;pointer-events:none}
 @keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
 @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
 @keyframes wing{0%,100%{transform:scaleY(1);opacity:.85}50%{transform:scaleY(.55);opacity:.55}}
-@keyframes beeArc{0%{transform:translate(-30px,40px);opacity:0}15%{opacity:1}50%{transform:translate(90px,-30px)}100%{transform:translate(220px,-40px);opacity:0}}
-@keyframes beeArc2{0%{transform:translate(220px,-40px);opacity:0}20%{opacity:1}60%{transform:translate(120px,30px)}100%{transform:translate(-20px,30px);opacity:0}}
-@keyframes beeArc3{0%{transform:translate(20px,60px);opacity:0}25%{opacity:1}100%{transform:translate(200px,10px);opacity:0}}
+@keyframes beeArc{0%{transform:translate(-20px,30px) rotate(-6deg);opacity:0}20%{opacity:1}60%{transform:translate(26px,-46px) rotate(6deg)}100%{transform:translate(64px,-84px) rotate(-4deg);opacity:0}}
+@keyframes beeArc2{0%{transform:translate(18px,-26px) rotate(8deg);opacity:0}20%{opacity:1}65%{transform:translate(-30px,34px) rotate(-5deg)}100%{transform:translate(-58px,72px) rotate(4deg);opacity:0}}
+@keyframes beeArc3{0%{transform:translate(-14px,22px) rotate(4deg);opacity:0}25%{opacity:1}100%{transform:translate(44px,-30px) rotate(-6deg);opacity:0}}
 @keyframes introLift{0%,60%{opacity:1;transform:translateY(0)}100%{opacity:0;transform:translateY(-4%)}}
-@keyframes cellIn{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:scale(1)}}
+@keyframes cellFade{from{opacity:0}to{opacity:1}}
+@keyframes introLine{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 @keyframes fadeIn{from{opacity:0}to{opacity:1}}
 .wing{transform-origin:center;animation:wing .16s linear infinite}
 .fadeup{animation:rise .8s cubic-bezier(.22,1,.36,1) both}
+[dir="rtl"] .eyebrow,[dir="rtl"] th,[dir="rtl"] .stat small,[dir="rtl"] .adminbar small,[dir="rtl"] footer.site h4,[dir="rtl"] .announce,[dir="rtl"] h1,[dir="rtl"] h2,[dir="rtl"] h3,[dir="rtl"] .display,[dir="rtl"] .lead,[dir="rtl"] p,[dir="rtl"] a,[dir="rtl"] li,[dir="rtl"] label,[dir="rtl"] td,[dir="rtl"] button{letter-spacing:normal}
+[dir="rtl"] .brand .latin,[dir="rtl"] .bignum,[dir="rtl"] .intro-latin{letter-spacing:.24em}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 @media(max-width:720px){.links{display:none}.stage svg.jar{height:210px}.stage svg.jar.side{height:150px}.stage{max-width:330px}.pdp .art svg.jar{height:300px}.section{padding:3rem 0}.brand .wordmark{font-size:17px}}
 @media(max-width:430px){.stage svg.jar.side{display:none}.stage svg.jar{height:230px}}
